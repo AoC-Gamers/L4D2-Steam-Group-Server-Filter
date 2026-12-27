@@ -1,0 +1,141 @@
+{
+  "titulo": "Steam Group Server Filter",
+  "archivo": "steam_group_server_filter.vpk",
+  "activacion": "Añade Test_StartScript sgsf_rules.txt al autoexec.cfg del cliente una sola vez. Reinicia L4D2.",
+  "criterio": "Selección local por IP de servidor. Una coincidencia en la pantalla de grupos no identifica el grupo anunciado. Los IDs de comunidad se consignan solo con una fuente independiente. Cada regla abarca todos los puertos.",
+  "comunidades": [
+    {
+      "nombre": "Retos Estupidos",
+      "id_grupo_steam": null,
+      "fuentes": [],
+      "activa": true,
+      "atribucion": "Nombre observado en el servidor. Comunidad administradora sin verificar.",
+      "servidores": [
+        {
+          "nombre": "Retos Estupidos",
+          "ip": "208.66.109.5",
+          "puerto": 27015
+        }
+      ]
+    },
+    {
+      "nombre": "YeeHaw Homies",
+      "id_grupo_steam": "26863961",
+      "fuentes": [
+        "https://steamcommunity.com/groups/yeehawhomies",
+        "https://steamcommunity.com/app/550/discussions/1/598534283538232624/"
+      ],
+      "activa": true,
+      "atribucion": "Grupo probable. Coinciden el nombre de la comunidad y el ID anunciado. La IP figura en el foro de L4D2, sin confirmación en la página del grupo.",
+      "servidores": [
+        {
+          "nombre": "•✦ YeeHaw Homies | Coop-25 ✦•",
+          "ip": "170.205.28.78",
+          "puerto": 27055
+        }
+      ]
+    },
+    {
+      "nombre": "10v10 Buy Versus",
+      "id_grupo_steam": "46567405",
+      "fuentes": [
+        "https://steamcommunity.com/groups/l4d2buy",
+        "https://steamcommunity.com/groups/l4d2buy/announcements/detail/696529069521502242"
+      ],
+      "activa": true,
+      "atribucion": "El grupo publicó la guía del servidor y su ID encabeza la lista anunciada. Vinculación por nombre y guía, sin confirmación independiente de IP por el grupo.",
+      "servidores": [
+        {
+          "nombre": "10v10 Buy Versus",
+          "ip": "147.135.5.72",
+          "puerto": 27487
+        }
+      ]
+    },
+    {
+      "nombre": "Apocalypse Sector",
+      "id_grupo_steam": "44614787",
+      "fuentes": [
+        "https://steamcommunity.com/groups/ApocalypseSector"
+      ],
+      "activa": true,
+      "atribucion": "El grupo publica la dirección y el puerto.",
+      "servidores": [
+        {
+          "nombre": "Apocalypse ☣ Sector 13vs13",
+          "ip": "135.148.150.197",
+          "puerto": 27028
+        }
+      ]
+    },
+    {
+      "nombre": "Dystopia Server",
+      "id_grupo_steam": "41685935",
+      "fuentes": [
+        "https://steamcommunity.com/groups/dystopial4d2"
+      ],
+      "activa": true,
+      "atribucion": "El grupo publica ambos destinos. Solo se incluyen los servidores observados en la lista del cliente.",
+      "servidores": [
+        {
+          "nombre": "Dyslayer | 13vs13",
+          "ip": "199.115.79.83",
+          "puerto": 9185
+        },
+        {
+          "nombre": "a •✦ Dystopia PE | Versus | 14vs14 ✦•",
+          "ip": "38.43.136.133",
+          "puerto": 27007
+        }
+      ]
+    },
+    {
+      "nombre": "Phoenix 13vs13",
+      "id_grupo_steam": null,
+      "fuentes": [],
+      "activa": true,
+      "atribucion": "Nombre observado en el servidor. Comunidad administradora sin verificar.",
+      "servidores": [
+        {
+          "nombre": "Phoenix 13vs13",
+          "ip": "208.66.109.7",
+          "puerto": 27015
+        }
+      ]
+    },
+    {
+      "nombre": "FOX 4 DEAD",
+      "id_grupo_steam": "41688087",
+      "fuentes": [
+        "https://steamcommunity.com/groups/Fox4Dead",
+        "https://www.fox4dead.com/"
+      ],
+      "activa": true,
+      "atribucion": "La web enlazada por el grupo publica la dirección y el puerto.",
+      "servidores": [
+        {
+          "nombre": "AMERICA FOX4DEAD@COOP / 25",
+          "ip": "147.135.15.190",
+          "puerto": 27015
+        }
+      ]
+    },
+    {
+      "nombre": "NATIONZ",
+      "id_grupo_steam": "45179113",
+      "fuentes": [
+        "https://steamcommunity.com/groups/nationzcoop25",
+        "https://www.gametracker.com/clan/nationzcoop25/"
+      ],
+      "activa": true,
+      "atribucion": "GameTracker publica la nueva dirección y conserva la anterior anunciada en Steam.",
+      "servidores": [
+        {
+          "nombre": "✞ NATIONZ | COOP | 25 ✞",
+          "ip": "64.72.205.138",
+          "puerto": 27015
+        }
+      ]
+    }
+  ]
+}

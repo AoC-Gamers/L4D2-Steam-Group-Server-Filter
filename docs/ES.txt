@@ -1,0 +1,90 @@
+[h1]¿Por qué aparecen servidores ajenos a tu grupo?[/h1]
+En Left 4 Dead 2, un servidor puede aparecer en «Steam Group Servers» si incluye el ID de tu grupo en su configuración, aunque tu comunidad no lo administre.
+
+[b]Steam Group Server Filter[/b] te permite filtrar esos servidores por dirección IP sin salir de tus grupos de Steam.
+
+[h2]Cómo se recopilan los ID de los grupos[/h2]
+Un [i]scraper[/i] es un programa que recopila datos de páginas web de forma automática. Puede reunir los ID públicos de varios grupos de Steam para incluirlos en la configuración [b]sv_steamgroup[/b] de un servidor. Esos ID también pueden copiarse a mano o venir incluidos en configuraciones compartidas.
+
+[h2]Qué bloquea el filtro[/h2]
+Al iniciar L4D2, SGSF aplica el filtro de red del juego a las [b]9 direcciones IP[/b] incluidas en el VPK de la versión 1.0.0. El bloqueo solo afecta a tu juego. Si un servidor cambia de IP, habrá que actualizar la lista.
+
+SGSF no detecta scrapers ni impide que terceros copien el ID de tu grupo.
+
+[b]El bloqueo abarca todos los puertos de cada IP.[/b] Puede impedir conexiones directas a otros servidores que compartan esa dirección. Algunas entradas pueden tardar unos minutos en desaparecer del menú.
+
+[h2]¿Por qué no basta con suscribirse?[/h2]
+Steam descarga SGSF al suscribirte, pero es [b]autoexec.cfg[/b] el que activa el filtro. En Windows, L4D2 puede leerlo antes de cargar Workshop. Con el VPK en [b]addons/[/b], el juego encuentra las reglas a tiempo.
+
+[h2]Instalación[/h2]
+Elige un solo método.
+[olist]
+[*]Suscríbete a este artículo, abre L4D2 y espera a que termine la descarga. En [b]Complementos[/b], desmarca la versión de Workshop de [b]Steam Group Server Filter[/b] para evitar que se carguen dos copias. Cierra el juego.
+[*]En la biblioteca de Steam, haz clic derecho en [b]Left 4 Dead 2[/b] y elige [b]Administrar → Explorar archivos locales[/b]. Entra en la carpeta [b]left4dead2[/b].
+[*]Entra en [b]addons/[/b] y comprueba que exista [b]workshop/3864143029.vpk[/b].
+[/olist]
+[h3]Opción A · Copia manual[/h3]
+Copia [b]3864143029.vpk[/b] desde [b]addons/workshop/[/b] a [b]addons/[/b]. Conserva el nombre del archivo.
+[code]Left 4 Dead 2/left4dead2/addons/3864143029.vpk[/code]
+Cuando Workshop descargue una actualización, cierra el juego y reemplaza la copia local con el nuevo VPK.
+
+[h3]Opción B · Enlace simbólico (Windows y Linux)[/h3]
+El enlace apunta al VPK que actualiza Workshop. [b]Mantén la suscripción[/b] y conserva el archivo original en [b]addons/workshop/[/b]. Si vienes de la opción A, retira primero la copia manual de [b]addons/[/b] para evitar duplicados.
+
+[b]Windows · Abre CMD o PowerShell como administrador[/b]
+En Inicio, busca [b]CMD[/b] o [b]PowerShell[/b], haz clic derecho y elige [b]Ejecutar como administrador[/b]. Usa solo el bloque de la terminal que abriste.
+
+La primera línea abre la carpeta [b]addons[/b] en la ubicación predeterminada de Steam. Si instalaste el juego en otra biblioteca, sustituye la ruta entre comillas por la ruta completa de tu carpeta [b]left4dead2\addons[/b]. Ejecuta la segunda línea solo si la primera terminó sin errores y ves [b]workshop\3864143029.vpk[/b] dentro de esa carpeta.
+
+[b]Símbolo del sistema (CMD)[/b]
+[code]cd /d "C:\Program Files (x86)\Steam\steamapps\common\Left 4 Dead 2\left4dead2\addons"
+mklink sgsf.vpk workshop\3864143029.vpk[/code]
+
+[b]PowerShell[/b]
+[code]Set-Location -LiteralPath "C:\Program Files (x86)\Steam\steamapps\common\Left 4 Dead 2\left4dead2\addons"
+New-Item -ItemType SymbolicLink -Path sgsf.vpk -Target "$PWD\workshop\3864143029.vpk"[/code]
+Solo necesitas abrir la terminal como administrador para crear el enlace. Después puedes iniciar Steam y L4D2 normalmente.
+
+[b]Linux · Terminal[/b]
+Abre una terminal en [b]Left 4 Dead 2/left4dead2/addons/[/b], una carpeta por encima de [b]workshop/[/b].
+[code]ln -s workshop/3864143029.vpk sgsf.vpk[/code]
+Comprueba que [b]addons/sgsf.vpk[/b] apunte al archivo de Workshop. Tras una actualización, reinicia el juego para cargar la nueva lista.
+
+[i]Se comprobó la lectura del enlace en Linux y con la biblioteca de Windows bajo Proton. El arranque en Windows nativo sigue pendiente de verificación. Si el enlace falla, retíralo y usa la opción A.[/i]
+
+[h3]Activación para ambos métodos[/h3]
+Abre o crea [b]Left 4 Dead 2/left4dead2/cfg/autoexec.cfg[/b]. Conserva tu configuración y añade esta línea al final una sola vez.
+[code]Test_StartScript sgsf_rules.txt[/code]
+Guarda el archivo con la extensión [b].cfg[/b] y abre L4D2. En [b]Complementos[/b], deja habilitada solo la entrada local de SGSF. Si cambias su estado, reinicia el juego.
+
+[h2]Comprobación y ayuda[/h2]
+En el menú principal, abre la consola y escribe [b]sgsf_list[/b]. La lista debe incluir las nueve IP de la tabla. Para ver la ayuda en español, escribe [b]sgsf_es[/b] y luego [b]sgsf_help[/b].
+
+[h2]Cómo bloquear otra IP desde autoexec.cfg[/h2]
+Debajo de [b]Test_StartScript sgsf_rules.txt[/b], añade una línea por cada IP que quieras bloquear. Sustituye la dirección de ejemplo por la IPv4 del servidor, sin el puerto.
+[code]addip 0 198.51.100.42[/code]
+El [b]0[/b] después de addip indica que la regla no caduca durante la sesión. Evita direcciones con algún octeto igual a cero, ya que puede actuar como comodín. El bloqueo afecta a todos los puertos de esa IP.
+
+Guarda el archivo y reinicia L4D2. Comprueba la lista con [b]sgsf_list[/b]. Para retirar una regla manual, borra su línea [b]addip[/b] y reinicia el juego.
+
+[h2]Desinstalación[/h2]
+Cierra L4D2. En [b]left4dead2/addons/[/b], elimina la copia [b]3864143029.vpk[/b] (opción A) o el enlace [b]sgsf.vpk[/b] (opción B). Quita la línea [b]Test_StartScript sgsf_rules.txt[/b] de [b]autoexec.cfg[/b]. Cancela la suscripción en Workshop y vuelve a abrir el juego. Las reglas manuales que hayas añadido con [b]addip[/b] seguirán activas mientras estén en tu configuración.
+
+[h2]Servidores filtrados · 1.0.0[/h2]
+Los grupos sirven para identificar los servidores. SGSF bloquea [b]todos los puertos de cada IP[/b]. El puerto indicado es el que se observó en la consulta.
+[table]
+[tr][th]Grupo de Steam[/th][th]ID[/th][th]Servidor[/th][th]IP y puerto[/th][/tr]
+[tr][td][url=https://steamcommunity.com/groups/ApocalypseSector]Apocalypse Sector[/url][/td][td]44614787[/td][td]Apocalypse Sector 13vs13[/td][td]135.148.150.197:27028[/td][/tr]
+[tr][td][url=https://steamcommunity.com/groups/dystopial4d2]Dystopia Server[/url][/td][td]41685935[/td][td]Dyslayer 13vs13[/td][td]199.115.79.83:9185[/td][/tr]
+[tr][td][url=https://steamcommunity.com/groups/dystopial4d2]Dystopia Server[/url][/td][td]41685935[/td][td]Dystopia PE 14vs14[/td][td]38.43.136.133:27007[/td][/tr]
+[tr][td][url=https://steamcommunity.com/groups/Fox4Dead]FOX 4 DEAD[/url][/td][td]41688087[/td][td]AMERICA FOX4DEAD COOP[/td][td]147.135.15.190:27015[/td][/tr]
+[tr][td][url=https://steamcommunity.com/groups/nationzcoop25]NATIONZ COOP 25[/url][/td][td]45179113[/td][td]NATIONZ COOP[/td][td]64.72.205.138:27015[/td][/tr]
+[tr][td][url=https://steamcommunity.com/groups/l4d2buy]Left 4 Dead 2 versus !buy server[/url] *[/td][td]46567405[/td][td]10v10 Buy Versus[/td][td]147.135.5.72:27487[/td][/tr]
+[tr][td][url=https://steamcommunity.com/groups/yeehawhomies]LLG Gaming Community[/url] *[/td][td]26863961[/td][td]YeeHaw Homies Coop-25[/td][td]170.205.28.78:27055[/td][/tr]
+[tr][td]Sin confirmar[/td][td]—[/td][td]Phoenix 13vs13[/td][td]208.66.109.7:27015[/td][/tr]
+[tr][td]Sin confirmar[/td][td]—[/td][td]Retos Estupidos[/td][td]208.66.109.5:27015[/td][/tr]
+[/table]
+[i]* Grupo probable. No se pudo confirmar la IP en una publicación del grupo.[/i]
+La inclusión de un servidor en esta lista no demuestra que use un scraper.
+
+[url=https://github.com/ValveSoftware/Source-1-Games/issues/7271]Reporte de la comunidad sobre este problema en el repositorio de Valve[/url]
