@@ -63,7 +63,19 @@ Para desactivar el filtro, quita o comenta la línea y reinicia el juego. Para d
 
 ## Compilación y pruebas
 
-Para generar el VPK a partir de esta carpeta usa Python 3.10 o superior. No se requieren archivos del juego para compilar.
+En Linux o WSL necesitas GNU Make y Python 3.10 o superior con `venv`. Para generar el VPK, ejecuta este comando desde la raíz del repositorio.
+
+```sh
+make
+```
+
+La primera ejecución crea `.venv/` e instala las dependencias de `requirements.txt`. Las siguientes reutilizan el entorno. El paquete queda en `dist/steam_group_server_filter.vpk` y el informe en `dist/sgsf_evidencia.json`. No se necesitan archivos del juego para compilar.
+
+- `make vpk` y `make build` generan los mismos archivos que `make`.
+- `make test` genera el paquete y ejecuta las pruebas.
+- `make clean` elimina los dos archivos generados y conserva el entorno virtual.
+
+También puedes ejecutar los pasos manualmente con Python.
 
 ```sh
 python3 -m venv .venv
